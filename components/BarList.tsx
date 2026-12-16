@@ -4,22 +4,14 @@ import { Bar } from "@/types/bar"
 import { useEffect, useState } from "react"
 import BarCard from "./BarCard";
 
-
-const BarList = () => {
-    const [bars, setBars] = useState<Bar[]>([]); 
-     const [message, setMessage] = useState<string>("Loading Reviews");
-    const loadBars = async(): Promise<void> => {
-        try{
-            const data = await getBars(); 
-            setBars(data); 
-            setMessage("")
-        }catch(error){
-            console.error(error); 
-        }
-    }
-    useEffect(() => {
-        loadBars(); 
-    }, []);
+interface BarListProps{
+    bars: Bar[]; 
+}
+const BarList = ({bars}: BarListProps) => {
+   
+   
+   
+    
   return (
    <ul className="grid grid-cols-4 gap-4">
     {

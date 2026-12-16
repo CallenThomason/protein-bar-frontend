@@ -3,6 +3,7 @@ import { Bar } from "@/types/bar";
 const baseUrl = "https://proteinbarreviews-htdxc3hwfxfua5ej.westus3-01.azurewebsites.net/api/bar";
 
 export const getBars = async(): Promise<Bar[]> => {
+    try{
     const response = await fetch(baseUrl); 
     if(!response.ok){
         throw new Error("Failed to get Bars"); 
@@ -10,6 +11,10 @@ export const getBars = async(): Promise<Bar[]> => {
     const data: Bar[] = await response.json(); 
 
     return data; 
+    }catch(error){
+        console.log(error); 
+        return[]; 
+    }
 }
 
 export const createBar = async (newBar: Bar): Promise<Bar> => {
