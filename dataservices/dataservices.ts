@@ -16,6 +16,20 @@ export const getBars = async(): Promise<Bar[]> => {
         return[]; 
     }
 }
+export const getBarById = async(id: number): Promise<Bar | null>  => {
+    try{
+    const response = await fetch(baseUrl+"/getbyid/"+ id); 
+    if(!response.ok){
+        throw new Error("Failed to Find Bar"); 
+    }
+    const data: Bar = await response.json(); 
+
+    return data; 
+    }catch(error){
+        console.log(error); 
+        return null; 
+    }
+}
 
 export const createBar = async (newBar: Bar): Promise<Bar> => {
     const response = await fetch(baseUrl + "/create", {
@@ -57,5 +71,5 @@ export const deleteBar = async(id: number): Promise<void> =>{
         throw new Error("Bar was not deleted");
 
     } 
-    const data: Bar = await response.json(); 
+    
 }
