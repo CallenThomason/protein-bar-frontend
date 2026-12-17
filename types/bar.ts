@@ -1,3 +1,4 @@
+//the shape of my Bar reviews. It is the same as the Model in the back end
 export interface Bar{
     id: number; 
     name: string; 

@@ -1,7 +1,7 @@
 import { deleteBar } from "@/dataservices/dataservices";
 import { Button } from "./ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
-
+//The information this component can take in
 interface BarCardProps {
     id: number;
     name: string;
@@ -11,20 +11,21 @@ interface BarCardProps {
     hasTried: boolean;
     review: string;
     rating: number;
-    deleteItem: (id: number) => void;
+    deleteItem: (id: number) => void; //Both of these allow us to call functions from another component
     toggleItem: (id: number) => void;
 }
 
 
 const BarCard = ({ id, name, brand, calories, protein, hasTried, review, rating, deleteItem, toggleItem }: BarCardProps) => {
 
-
+    // Format for each card
     return (
         <div>
             {
-                <Card className={hasTried ? "py-2 mx-3 h-60 justify-center bg-blue-100" : " mx-3 py-2 h-60 justify-center bg-red-100 "}>
+                <Card className= " rounded-sm py-2 mx-3 h-60 justify-center bg-white shadow-lg" >
                     <CardHeader>
                         <CardTitle>
+                            {hasTried ? <p className="text-blue-400">Tried</p> : <p className="text-red-400">Not Tried</p>}
                             <h2 className="font-bold text-xl">{name} by {brand}</h2>
                         </CardTitle>
                     </CardHeader>
@@ -41,7 +42,7 @@ const BarCard = ({ id, name, brand, calories, protein, hasTried, review, rating,
                             </div>
                         </div>
                         <p>{review}</p>
-                        <p className="font-bold">{rating}/10</p>
+                        <p className="font-bold pb-2">{rating}/10</p>
                         <Button variant="secondary" onClick={() => toggleItem(id)}>Tried it?</Button>
                         <Button variant="destructive" onClick={() => deleteItem(id)}>Delete</Button>
                     </CardContent>

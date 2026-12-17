@@ -14,6 +14,7 @@ import { Textarea } from "./ui/textarea";
 
 
 const ReviewForm = () => {
+    //each useState is responsible for holding an input value
     const [addName, setName] = useState<string>("");
     const [addBrand, setBrand] = useState<string>("");
     const [addCalories, setCalories] = useState<string>("");
@@ -25,9 +26,9 @@ const ReviewForm = () => {
 
     const [check, setCheck] = useState<boolean>(false);
     const router = useRouter();
-
+    //when the check box is clicked this code runs
     const handleCheck = (): void => {
-        if (check) {
+        if (check) { //decides if the value should be true or false
             setCheck(false);
 
         }
@@ -35,36 +36,21 @@ const ReviewForm = () => {
             setCheck(true);
         }
     }
+    //handles a submit
     const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
-        event.preventDefault();
-        const barToSend: Bar = {
+        event.preventDefault(); //keeps page from reloading
+        const barToSend: Bar = { //creates a new bar variable that holds all the information the user input in one place
             id: 0,
             name: addName,
             brand: addBrand,
-            calories: Number(addCalories),
+            calories: Number(addCalories), //each one turns the string to a number value
             protein: Number(addProtien),
             hasTried: check,
             review: addReview,
             rating: Number(addRating),
         }
-        // if (barToSend.name === "" || barToSend.name === "" || barToSend.name === "") {
-        //     setMessage("Every Field Must Be Answered");
-        //     return;
-        // }
-        // if (barToSend.rating > 10 || barToSend.rating < 1) {
-        //     setMessage("Rating must be greater than zero and less than 10");
-        //     return;
-        // }
-        // if (barToSend.calories < 1) {
-        //     setMessage("Calories must be greater than 0");
-        //     return;
-        // }
-        // if (barToSend.protein < 1) {
-        //     setMessage("Protein must be greater than 0");
-        //     return;
-        // }
 
-        console.log("Sending:", barToSend);
+       //sets all the information back to blank
         createBar(barToSend);
         setName("");
         setBrand("");
@@ -74,42 +60,44 @@ const ReviewForm = () => {
         setReview("");
         setRating("");
         setMessage("Review Uploaded");
-        router.push("/")
+        router.push("/"); //pushes the user back to the home screen
 
     }
+    //runs when a user enters a number calories amount
     const handleNumber = (event: React.ChangeEvent<HTMLInputElement>) => {
         const value = event.target.value;
         if (value && Number(value) >= 1) {
 
-            setCalories(value);
+            setCalories(value); //ensures the number is greater than one then sets it.
         }
     }
     const handleNumberProtien = (event: React.ChangeEvent<HTMLInputElement>) => {
         const value = event.target.value;
         if (value && Number(value) >= 1) {
 
-            setProtien(value);
+            setProtien(value); //ensures the number is greater than one then sets it.
         }
     }
     const handleNumberRating = (event: React.ChangeEvent<HTMLInputElement>) => {
         const value = event.target.value;
         if (value && Number(value) >= 1) {
 
-            setRating(value);
+            setRating(value); //ensures the number is greater than one then sets it.
         }
     }
 
     return (
+        //format for the form
         <div>
-            <form className="border border-slate-500 p-4 w-100 mx-auto rounded-lg bg-slate-200 " onSubmit={(event) => handleSubmit(event)}>
-                <div className="flex flex-col gap-3">
+            <form className="rounded-sm shadow-lg border border-slate-500 p-4 w-100 mx-auto bg-white " onSubmit={(event) => handleSubmit(event)}>
+                <div className="flex flex-col gap-3 ">
                     <Input
                         id="nameInput"
                         required
                         value={addName}
                         onChange={(event) => setName(event.target.value)}
                         placeholder="Enter the flavor"
-                        className="bg-white border border-slate-500"
+                        className=" border border-slate-500 bg-slate-50"
                     />
                     <Input
 
@@ -117,7 +105,7 @@ const ReviewForm = () => {
                         value={addBrand}
                         onChange={(event) => setBrand(event.target.value)}
                         placeholder="Enter the brand"
-                        className="bg-white border border-slate-500"
+                        className=" border border-slate-500 bg-slate-50"
                     />
                     <Input
                         required
@@ -126,7 +114,7 @@ const ReviewForm = () => {
                         min="1"
                         onChange={handleNumber}
                         placeholder="Enter the calorie amount"
-                        className="bg-white border border-slate-500"
+                        className=" border border-slate-500 bg-slate-50"
                     />
                     <Input
                         required
@@ -135,7 +123,7 @@ const ReviewForm = () => {
                         min="1"
                         onChange={handleNumberProtien}
                         placeholder="Enter the protein amount"
-                        className="bg-white border border-slate-500"
+                        className="bg-slate-50 border border-slate-500"
                     />
                     <Input
                         required
@@ -145,7 +133,7 @@ const ReviewForm = () => {
                         max="10"
                         onChange={handleNumberRating}
                         placeholder="Leave your rating out of 10"
-                        className="bg-white border border-slate-500"
+                        className="bg-slate-50 border border-slate-500"
                     />
                     <Textarea
                         id="message"
@@ -154,7 +142,7 @@ const ReviewForm = () => {
                         value={addReview}
                         onChange={(event) => setReview(event.target.value)}
                         placeholder="Write your review"
-                        className="bg-white border border-slate-500 h-25 flex flex-wrap"
+                        className="bg-slate-50 border border-slate-500 h-25 flex flex-wrap"
                     />
 
                     {/* <Input
@@ -172,7 +160,7 @@ const ReviewForm = () => {
 
                                 checked={check}
                                 onCheckedChange={handleCheck}
-                                className="rounded-full bg-white border border-slate-500"
+                                className=" bg-slate-50 border border-slate-500"
                             />
 
 

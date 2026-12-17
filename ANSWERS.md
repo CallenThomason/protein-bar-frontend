@@ -1,0 +1,7 @@
+# 1. Follow one click of your delete button from the browser to the database. Name every file it passes through, in order.
+
+- First the button is loaded from the page.tsx, which gets the button from `BarList`. The button is created from each card from a .map that calls `BarCard`. `BarCard` handles the styling of the button and assigns it an onlick function. When the button is clicked it tells it to run `deleteItem` back in `BarList`. `deleteItem` calls `deleteBar` from the dataservices folder which handles the fetching, sending us into the API. From their we start in the controller, and we send the delete to the services. Withen the services we send the delete to the repository, which finally delete the object from out database, in this case Azure. Delete is void, so their is nothing for the API to send back, but once the await is complete within `BarList`, `deleteItem` runs the `setItem` function, which sets the list of reviews to the new updated List from Azure. 
+
+# 2. Before you added CORS, Postman could reach your API but your site couldn't. Why?
+
+- Before adding CORS Postman could reach my API, but the site could not because the policy did not allow the current address to access the information. It was being blocked by the policy. 

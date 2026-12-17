@@ -1,7 +1,7 @@
 import { Bar } from "@/types/bar";
 
 const baseUrl = "https://proteinbarreviews-htdxc3hwfxfua5ej.westus3-01.azurewebsites.net/api/bar";
-
+//fetches all the bars
 export const getBars = async(): Promise<Bar[]> => {
     try{
     const response = await fetch(baseUrl); 
@@ -16,6 +16,7 @@ export const getBars = async(): Promise<Bar[]> => {
         return[]; 
     }
 }
+//fetches a single bar by id
 export const getBarById = async(id: number): Promise<Bar | null>  => {
     try{
     const response = await fetch(baseUrl+"/getbyid/"+ id); 
@@ -30,7 +31,7 @@ export const getBarById = async(id: number): Promise<Bar | null>  => {
         return null; 
     }
 }
-
+// responsible for creating a review
 export const createBar = async (newBar: Bar): Promise<Bar> => {
     const response = await fetch(baseUrl + "/create", {
         method: "POST",
@@ -46,7 +47,7 @@ export const createBar = async (newBar: Bar): Promise<Bar> => {
     const data: Bar = await response.json(); 
     return data; 
 }
-
+//used for the toggle button
 export const updateBar = async(updatedBar: Bar): Promise<Bar> =>{
      const response = await fetch(baseUrl + "/update/" + updatedBar.id,  {
         method: "PUT",
@@ -62,7 +63,7 @@ export const updateBar = async(updatedBar: Bar): Promise<Bar> =>{
     const data: Bar = await response.json(); 
     return data; 
 }
-
+//used for the delete button
 export const deleteBar = async(id: number): Promise<void> =>{
      const response = await fetch(baseUrl + "/delete/" + id,  {
         method: "DELETE"

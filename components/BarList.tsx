@@ -7,37 +7,38 @@ import BarCard from "./BarCard";
 interface BarListProps{
     bars: Bar[]; 
 }
+//Grabs the initial list from the page
 const BarList = ({bars}: BarListProps) => {
-   
+   //used to set the list when it changes
    const [barList, setBars] = useState<Bar[]>(bars); 
+   //handler for the delete button
    const deleteItem = async (id: number): Promise<void> => {
-        await deleteBar(id); 
+        await deleteBar(id); //sends a delete fetch then sets the list
         setList(); 
     }
-
+    //handler for the toggle button
     const toggleItem = async(id: number): Promise<void> =>{
-        console.log("working" + id); 
-        const bar = await getBarById(id); 
+        const bar = await getBarById(id); //fetch to make sure the update we want to perform exists
         
-       if(bar == null){
+       if(bar == null){ //checks if it exists
        throw new Error("No Bar found")
        }
        
-       if(bar.hasTried){
-            bar.hasTried = false
+       if(bar.hasTried){ //decides weather to change the boolean value to true of false
+            bar.hasTried = false 
         }
         else{
             bar.hasTried = true; 
         }
-        await updateBar(bar); 
-        setList(); 
+        await updateBar(bar); //updates the bar with the new value
+        setList();  //sets the list on screen to the updated list
         
     }
     useEffect(() => {
-        setList(); 
+        setList(); //sets the list on load in case you added one in the add review. Kind of makes sending it from the page pointless
     }, [])
    
-    const setList = async () => {
+    const setList = async () => { //sets the new list
    const response = await getBars(); 
     await setBars(response); 
    
@@ -46,9 +47,9 @@ const BarList = ({bars}: BarListProps) => {
     
   return (
    <ul className="grid grid-cols-3 gap-4">
-    {
+    {   //If the list is empty error message is displayed
         barList.length === 0 ? (<p className="flex justify-center text-slate-400 italic py-2">Bars Could not be Found</p>) : 
-        
+        //maps the list on screen
      barList.map((bar, index) => (
             <BarCard  key={index} id={bar.id} name={bar.name} brand={bar.brand} calories={bar.calories} protein={bar.protein} hasTried={bar.hasTried} review={bar.review} rating={bar.rating} deleteItem={deleteItem} toggleItem={toggleItem} />
         ))
