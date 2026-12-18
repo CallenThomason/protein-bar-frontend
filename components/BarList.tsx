@@ -52,7 +52,7 @@ const BarList = ({bars}: BarListProps) => {
    }
     
   return (
-   <ul className="grid grid-cols-3 gap-4">
+   <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
     {   //If the list is empty error message is displayed
         barList.length === 0 ? (<p className="flex justify-center text-slate-400 italic py-2">Bars Could not be Found</p>) : 
         //maps the list on screen
