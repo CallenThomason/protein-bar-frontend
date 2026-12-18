@@ -9,3 +9,13 @@ export interface Bar{
     review: string; 
     rating: number; 
 }
+
+// export interface UpdateBar{
+//      name: string; 
+//     brand: string; 
+//     calories: number; 
+//     protein: number; 
+//     hasTried: boolean; 
+//     review: string; 
+//     rating: number; 
+// }

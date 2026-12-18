@@ -13,10 +13,11 @@ interface BarCardProps {
     rating: number;
     deleteItem: (id: number) => void; //Both of these allow us to call functions from another component
     toggleItem: (id: number) => void;
+    handleUpdate:(id: number) => void; 
 }
 
 
-const BarCard = ({ id, name, brand, calories, protein, hasTried, review, rating, deleteItem, toggleItem }: BarCardProps) => {
+const BarCard = ({ id, name, brand, calories, protein, hasTried, review, rating, deleteItem, toggleItem, handleUpdate }: BarCardProps) => {
 
     // Format for each card
     return (
@@ -45,6 +46,7 @@ const BarCard = ({ id, name, brand, calories, protein, hasTried, review, rating,
                         <p className="font-bold pb-2">{rating}/10</p>
                         <Button variant="secondary" onClick={() => toggleItem(id)}>Tried it?</Button>
                         <Button variant="destructive" onClick={() => deleteItem(id)}>Delete</Button>
+                        <Button variant="secondary" onClick={() => handleUpdate(id)}>Update</Button>
                     </CardContent>
                 </Card>
             }

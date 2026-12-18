@@ -4,4 +4,4 @@
 
 # 2. Before you added CORS, Postman could reach your API but your site couldn't. Why?
 
-- Before adding CORS Postman could reach my API, but the site could not because the policy did not allow the current address to access the information. It was being blocked by the policy. 
+- Before adding CORS Postman could reach my API, but the site could not because the policy did not allow the current address to access the information. It was being blocked by the policy, so the site could not reach the API. 
